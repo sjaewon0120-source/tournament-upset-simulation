@@ -6,7 +6,7 @@ importance sampling estimate this rare probability than naive Monte Carlo
 with the same budget?
 
 Simulation Tools project, TH Nürnberg, winter semester 2026/27.
-Team: Jaewon Suh, [partner].
+Team: Jaewon Suh, Blagoja Mitrev.
 
 ## Reproduce
 
