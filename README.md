@@ -5,7 +5,7 @@ of the FIFA World Cup 2026 wins the whole tournament, and how much better does
 importance sampling estimate this rare probability than naive Monte Carlo
 with the same budget?
 
-Simulation Tools project, TH Nürnberg, winter semester 2026/27.
+Simulationtools project, TH Nürnberg, Winter Semester 2026/27.
 Team: Jaewon Suh, Blagoja Mitrev.
 
 ## Reproduce
