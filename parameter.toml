@@ -1,0 +1,49 @@
+# Single source of all seeds and assumptions (lecture 19).
+# Change a value here, not in the code.
+
+[general]
+seed = 20260704
+
+[data]
+# Public results of men's international football matches, 1872 to today.
+results_file = "data/raw/results.csv"
+# Ratings use every match strictly before this date (first round-of-16 match).
+cutoff_date = "2026-07-04"
+initial_rating = 1500
+home_advantage = 100
+
+[tournament]
+# Round of 16 of the FIFA World Cup 2026 in bracket order:
+# positions 0-1 play each other, the winner meets the winner of 2-3, and so on.
+bracket = [
+  "Canada", "Morocco", "Paraguay", "France",
+  "Portugal", "Spain", "United States", "Belgium",
+  "Brazil", "Norway", "Mexico", "England",
+  "Argentina", "Egypt", "Switzerland", "Colombia",
+]
+# "auto" = the team with the lowest Elo rating; or give a team name.
+target = "auto"
+
+[simulation]
+pilot_n = 10000
+# Wanted precision: standard error at most this share of the estimate.
+target_relative_se = 0.05
+# Equal budgets for both methods: number of simulated tournaments per run.
+budgets = [1000, 10000, 100000]
+# Independent runs per budget, used to see how much the estimates scatter.
+replications = 100
+# Importance sampling: in the changed model the target wins each of its
+# matches with at least this probability.
+is_target_win_prob = 0.5
+
+[input_uncertainty]
+draws = 2000
+# Triangular error added to every Elo rating (min, mode, max), in Elo points.
+elo_error_low = -50
+elo_error_mode = 0
+elo_error_high = 50
+
+[validation]
+first_year = 1998
+last_year = 2022
+bootstrap_resamples = 2000
