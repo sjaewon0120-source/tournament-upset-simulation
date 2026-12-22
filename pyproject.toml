@@ -1,0 +1,9 @@
+[project]
+name = "upsetsim"
+version = "0.1.0"
+description = "Monte Carlo study of rare upset runs in a single-elimination tournament"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
