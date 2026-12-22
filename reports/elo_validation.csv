@@ -1,2 +1,0 @@
-matches,mean_expected_score_favourite,mean_actual_score_favourite,difference,bootstrap_p2_5,bootstrap_p97_5,resamples
-448,0.677577,0.684152,0.00657503,-0.030854,0.0427116,2000
