@@ -50,7 +50,7 @@ def test_one_friendly_win_by_hand():
 def test_draw_between_equal_teams_changes_nothing():
     ratings, _ = compute_ratings([match(1, "A", "B", 2, 2)], cutoff=date(2021, 1, 1))
     assert ratings["A"] == pytest.approx(1500)
-
+    assert ratings["B"] == pytest.approx(1500)
 
 def test_matches_on_or_after_cutoff_are_ignored():
     ratings, history = compute_ratings([match(5, "A", "B", 3, 0)], cutoff=date(2020, 1, 5))
