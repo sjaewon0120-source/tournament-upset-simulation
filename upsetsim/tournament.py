@@ -33,9 +33,28 @@ def play_round(teams, rng):
     return winners
 
 
-if __name__ == "__main__":
-    rng = random.Random(1)  # fixed seed: same random numbers in every run
+def play_tournament(rng):
+    """Play all rounds. Returns the champion."""
     teams = list(ELO)
     while len(teams) > 1:
         teams = play_round(teams, rng)
-        print(len(teams), "left:", ", ".join(teams))
+    return teams[0]
+
+
+def count_titles(team, n, rng):
+    """Play n tournaments. Returns how often the team wins the title."""
+    titles = 0
+    for _ in range(n):
+        if play_tournament(rng) == team:
+            titles += 1
+    return titles
+
+
+if __name__ == "__main__":
+    rng = random.Random(1)  # fixed seed: same random numbers in every run
+    small_runs = [count_titles("Egypt", 1000, rng) for _ in range(10)]
+    print("Titles in 10 runs of 1000 tournaments:", small_runs)
+
+    n = 100_000
+    titles = count_titles("Egypt", n, rng)
+    print(f"{n} tournaments: Egypt wins {titles}, share {titles / n:.5f}")
