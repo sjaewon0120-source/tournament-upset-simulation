@@ -1,3 +1,0 @@
-method,pilot_n,estimate,se,ci_low,ci_high,hits,target_relative_se,required_n
-naive,10000,0.0009,0.00029988,0.000312235,0.00148776,9,0.05,444089
-importance,10000,0.000982831,4.51921e-05,0.000894254,0.00107141,595,0.05,8458
